@@ -1,0 +1,3 @@
+PyQt6>=6.9.1
+PyQt6-WebEngine>=6.9.0
+yt-dlp>=2024.8.6

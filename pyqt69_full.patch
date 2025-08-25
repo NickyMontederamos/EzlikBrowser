@@ -1,0 +1,36 @@
+*** a/browser.py
+--- b/browser.py
+***************
+*** 1,20 ****
+  import os, sys, pathlib, datetime, shutil
+  from PyQt6 import QtCore, QtGui, QtWidgets
+- from PyQt6.QtWebEngineWidgets import QWebEngineView, QWebEngineProfile, QWebEngineDownloadRequest
+- from PyQt6.QtWebEngineCore import QWebEngineSettings
++ from PyQt6.QtWebEngineWidgets import QWebEngineView
++ from PyQt6.QtWebEngineCore import (
++     QWebEngineProfile,
++     QWebEnginePage,
++     QWebEngineDownloadRequest,
++     QWebEngineSettings,
++ )
+  from i18n import STRINGS
+  from adblock import SimpleInterceptor, load_blocklist
+***************
+*** 45,53 ****
+-         self.view = QWebEngineView(self)
+-         self.view.setPage(self.profile.newPage())
++         self.view = QWebEngineView(self)
++         # Qt6.9+: explicitly bind a page to the profile
++         page = QWebEnginePage(self.profile, self.view)
++         self.view.setPage(page)
+          self.view.setUrl(QtCore.QUrl(HOME_URL))
+***************
+*** 123,130 ****
+-         self.setWindowIcon(QtGui.QIcon(str((pathlib.Path(__file__).parent / "assets" / "dragon.svg").resolve())))
++         # Prefer user's logo if present, fallback to dragon.svg
++         icon_png = (pathlib.Path(__file__).parent / "assets" / "logo.png")
++         icon_svg = (pathlib.Path(__file__).parent / "assets" / "dragon.svg")
++         icon_path = icon_png if icon_png.exists() else icon_svg
++         self.setWindowIcon(QtGui.QIcon(str(icon_path.resolve())))
+          self.resize(1280, 800)
+---
