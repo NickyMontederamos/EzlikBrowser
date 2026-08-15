@@ -1,24 +1,27 @@
-﻿# Python
-.venv/
+# Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
 *.egg-info/
+.eggs/
 build/
 dist/
-*.spec
+.venv/
+venv/
+env/
 
-# OS junk
-.DS_Store
-Thumbs.db
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# IDE
-.vscode/
-.idea/
-
-# Logs
+# Scraper runtime output
+.cache/
+out/
+*.csv
+*.json
+!tests/**/*.json
+!bookscout/genres.json
+storage_state.json
 *.log
-
-# Artifacts
-*.exe

@@ -1,3 +1,6 @@
-PyQt6>=6.9.1
-PyQt6-WebEngine>=6.9.0
-yt-dlp>=2024.8.6
+playwright>=1.44
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# dev / tests
+pytest>=8.0

@@ -1,0 +1,36 @@
+{
+  "_comment": [
+    "Amazon browse-node IDs for amazon.com Books. Node IDs are stable for years but",
+    "Amazon does reshuffle its taxonomy, and other marketplaces (co.uk, de, ...) use",
+    "DIFFERENT ids for the same category. If a slug returns nothing, run",
+    "'bookscout --discover-genres --marketplace <mkt>' to print the live nodes, or",
+    "pass a raw node id / full URL instead of a slug. This file is meant to be edited."
+  ],
+  "marketplace": "com",
+  "root": "283155",
+  "genres": {
+    "arts-photography": "1",
+    "biographies-memoirs": "2",
+    "business-money": "3",
+    "childrens-books": "4",
+    "computers-technology": "5",
+    "cookbooks-food-wine": "6",
+    "health-fitness-dieting": "10",
+    "history": "9",
+    "engineering-transportation": "13",
+    "sports-outdoors": "16",
+    "literature-fiction": "17",
+    "mystery-thriller-suspense": "18",
+    "politics-social-sciences": "11",
+    "religion-spirituality": "22",
+    "romance": "23",
+    "science-fiction-fantasy": "25",
+    "travel": "27",
+    "teen-young-adult": "28",
+    "crafts-hobbies-home": "48",
+    "science-math": "75",
+    "comics-graphic-novels": "4366",
+    "self-help": "4736",
+    "christian-books": "12290"
+  }
+}

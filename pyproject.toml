@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bookscout"
+version = "0.1.0"
+description = "Crawl an Amazon bestseller genre list, cross-reference authors against Goodreads and their own sites, and export a contact CSV."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.44",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+bookscout = "bookscout.cli:run"
+
+[tool.setuptools.packages.find]
+include = ["bookscout*"]
+
+[tool.setuptools.package-data]
+bookscout = ["genres.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
